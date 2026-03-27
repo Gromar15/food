@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodScroll — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#f97316;--accent2:#ef4444;--accent3:#10b981;
+  --bg:#050505;--border:rgba(255,255,255,.07);
+  --text:#f0f0f0;--muted:rgba(255,255,255,.35);
+  --fd:'Playfair Display',serif;--fm:'DM Mono',monospace;--fb:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:var(--bg);color:var(--text);font-family:var(--fb);overflow:hidden}
+#deck{width:100%;height:100%;position:relative}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .5s cubic-bezier(.4,0,.2,1),visibility .5s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible}
+.slide::before{content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  background-size:200px;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--accent);transition:width .4s ease;z-index:300}
+#controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:12px}
+.ctrl{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text);
+  font-family:var(--fm);font-size:12px;padding:9px 20px;border-radius:40px;cursor:pointer;
+  letter-spacing:.04em;transition:background .2s,border-color .2s}
+.ctrl:hover{background:rgba(249,115,22,.15);border-color:var(--accent)}
+#ctr{font-family:var(--fm);font-size:11px;color:var(--muted);min-width:40px;text-align:center}
+#ntoggle{font-family:var(--fm);font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;padding:9px 14px}
+#ntoggle:hover{color:var(--accent)}
+#notes{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);width:min(680px,92vw);
+  background:rgba(5,5,5,.93);border:1px solid var(--border);border-radius:14px;
+  padding:14px 20px;font-family:var(--fm);font-size:12px;line-height:1.75;
+  color:rgba(255,255,255,.4);z-index:150;display:none;backdrop-filter:blur(16px)}
+#notes.open{display:block}
+.w3{position:relative;z-index:1;width:min(1280px,96vw);display:grid;grid-template-columns:1fr 320px 1fr;gap:36px;align-items:center}
+.w2{position:relative;z-index:1;width:min(1100px,96vw);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.col{display:flex;flex-direction:column;gap:20px}
+.label{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);opacity:.75}
+h1.big{font-family:var(--fd);font-size:clamp(68px,8vw,110px);font-weight:900;line-height:1;
+  background:linear-gradient(135deg,#fff 30%,rgba(255,255,255,.45));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h1.big em{font-style:normal;-webkit-text-fill-color:var(--accent)}
+h2.head{font-family:var(--fd);font-size:clamp(26px,3vw,42px);font-weight:900;line-height:1.15}
+h2.head em{font-style:italic;color:var(--accent2);-webkit-text-fill-color:var(--accent2)}
+h2.head span{color:var(--accent);-webkit-text-fill-color:var(--accent)}
+p.body{font-size:15px;line-height:1.8;color:rgba(255,255,255,.5);font-weight:300}
+p.sm{font-size:13px;line-height:1.75;color:rgba(255,255,255,.45);font-weight:300}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:40px;font-family:var(--fm);font-size:12px;border:1px solid}
+.po{color:var(--accent);border-color:rgba(249,115,22,.3);background:rgba(249,115,22,.08)}
+.pr{color:var(--accent2);border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)}
+.pg{color:var(--accent3);border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.08)}
+.pp{color:#a855f7;border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.08)}
+.card{padding:16px 18px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;gap:7px}
+.card .ci{font-size:22px} .card .ct{font-family:var(--fd);font-size:15px;font-weight:700}
+.card .cd{font-size:12px;line-height:1.65;color:var(--muted);font-weight:300}
+.steps{display:flex;flex-direction:column;gap:15px}
+.step{display:flex;align-items:flex-start;gap:13px}
+.sn{width:29px;height:29px;border-radius:50%;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;color:var(--accent);flex-shrink:0;margin-top:2px}
+.st strong{font-size:14px;font-weight:600;display:block;margin-bottom:2px}
+.st span{font-size:12px;color:var(--muted);line-height:1.6}
+.stat{padding:14px 18px;border-radius:13px;display:flex;flex-direction:column;gap:3px}
+.stat .sv{font-family:var(--fd);font-size:32px;font-weight:900}
+.stat .sl{font-family:var(--fm);font-size:11px;color:var(--muted);letter-spacing:.07em}
+.dot-row{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.55)}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.biz{padding:20px;border-radius:18px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.biz-g{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.22)}
+.biz-o{background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.22)}
+.biz .bv{font-family:var(--fd);font-size:19px;font-weight:900}
+.biz-g .bv{color:var(--accent3)}.biz-o .bv{color:var(--accent)}
+.gbar-wrap{display:flex;flex-direction:column;gap:7px}
+.gbar-lbl{display:flex;justify-content:space-between;font-family:var(--fm);font-size:11px;color:var(--muted)}
+.gbar{height:7px;border-radius:40px;background:rgba(255,255,255,.06);overflow:hidden}
+.gfill{height:100%;border-radius:40px;animation:fill 1.5s ease-out both}
+.go{background:linear-gradient(90deg,#f97316,#fb923c)}
+.gg{background:linear-gradient(90deg,#10b981,#34d399)}
+@keyframes fill{from{width:0}}
+.pain{display:flex;align-items:center;gap:12px;padding:12px 15px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.18);border-radius:12px;font-size:13px;color:rgba(255,255,255,.55)}
+.oldapp{background:#12121e;border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;position:relative}
+.oah{background:#0a0a18;padding:12px 16px;font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:7px}
+.oas{margin:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px 12px;font-size:11px;color:rgba(255,255,255,.18);font-family:var(--fm)}
+.oar{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04)}
+.oat{width:38px;height:38px;border-radius:7px;background:rgba(255,255,255,.05);flex-shrink:0}
+.oal{display:flex;flex-direction:column;gap:5px;flex:1}
+.oll{height:7px;border-radius:4px;background:rgba(255,255,255,.07)}
+.ols{width:50%;height:7px;border-radius:4px;background:rgba(255,255,255,.05)}
+.ac{padding:18px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:15px;display:flex;flex-direction:column;gap:7px}
+.ach{display:flex;align-items:center;gap:11px}
+.ace{font-size:24px}.act{font-family:var(--fd);font-size:16px;font-weight:700}
+.acs{font-family:var(--fm);font-size:11px;color:var(--accent);letter-spacing:.08em}
+/* Phone frame */
+.pf-wrap{display:flex;flex-direction:column;align-items:center;gap:9px}
+.pf{position:relative;width:300px;border-radius:44px;background:#000;
+  box-shadow:0 0 0 1px rgba(255,255,255,.09),0 36px 90px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.04);
+  overflow:hidden;flex-shrink:0}
+.pnotch{position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:88px;height:24px;background:#000;border-radius:16px;z-index:10;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.pf-lbl{font-family:var(--fm);font-size:11px;color:var(--muted);text-align:center;letter-spacing:.05em}
+.tag-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 18px;border-radius:40px;font-family:var(--fm);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);align-self:center}
+.sub{font-family:var(--fd);font-size:clamp(17px,2vw,24px);color:rgba(255,255,255,.55);font-style:italic}
+.tagline{font-family:var(--fm);font-size:13px;color:var(--muted);letter-spacing:.06em}
+.dp{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:dp 1.8s ease-in-out infinite}
+@keyframes dp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.55)}}
+.slide.active .ai{animation:siu .55s cubic-bezier(.34,1.56,.64,1) both}
+.slide.active .ai:nth-child(1){animation-delay:.04s}
+.slide.active .ai:nth-child(2){animation-delay:.11s}
+.slide.active .ai:nth-child(3){animation-delay:.18s}
+.slide.active .ai:nth-child(4){animation-delay:.25s}
+.slide.active .ai:nth-child(5){animation-delay:.32s}
+.slide.active .ai:nth-child(6){animation-delay:.39s}
+@keyframes siu{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="deck">
+
+<!-- S1 TITLE -->
+<div class="slide active" id="s1" data-notes="Welcome to FoodScroll — a modern food discovery app that works like a social media feed for food. Instead of reading boring menus, users swipe through beautiful full-screen dishes and order in seconds.">
+  <div class="orb" style="width:650px;height:650px;background:radial-gradient(#f9731618,transparent);top:5%;left:15%"></div>
+  <div class="orb" style="width:400px;height:400px;background:radial-gradient(#ef444410,transparent);bottom:5%;right:10%"></div>
+  <div style="position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(249,115,22,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+  <div style="position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px">
+    <div class="tag-badge ai">⚡ Pitch Deck — 2025</div>
+    <h1 class="big ai">Food<em>Scroll</em></h1>
+    <div class="sub ai">Discover your next meal with a swipe.</div>
+    <div class="tagline ai">The future of fun, visual food discovery.</div>
+    <div class="ai" style="display:flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;color:var(--muted);margin-top:10px"><div class="dp"></div> Press → or click Next to begin</div>
+  </div>
+</div>
+
+<!-- S2 PROBLEM -->
+<div class="slide" id="s2" data-notes="Most food apps show walls of text. Users face choice paralysis and waste time reading before deciding. People feel frustrated and either order the same thing every time or abandon the app entirely.">
+  <div class="orb" style="width:500px;height:500px;background:radial-gradient(#ef444412,transparent);top:0;right:0"></div>
+  <div class="w2">
+    <div class="col">
+      <div class="label ai">02 / The Problem</div>
+      <h2 class="head ai">Tired of <em>Endless</em> Menus?</h2>
+      <p class="body ai">Traditional food apps are full of boring lists and too much text. Users face <strong style="color:rgba(255,255,255,.78)">'choice paralysis'</strong> and waste time sifting through options instead of enjoying the experience.</p>
+      <div class="col ai">
+        <div class="pain"><span style="font-size:18px">📋</span> Walls of text — no visual context</div>
+        <div class="pain"><span style="font-size:18px">😵</span> Too many choices, zero visual guidance</div>
+        <div class="pain"><span style="font-size:18px">⏳</span> Average user spends 8 min just choosing</div>
+        <div class="pain"><span style="font-size:18px">📉</span> High abandonment before checkout</div>
+      </div>
+    </div>
+    <div class="ai" style="position:relative">
+      <div class="oldapp">
+        <div class="oah">🍽️ &nbsp;Generic Food App — Menu</div>
+        <div class="oas">🔍 &nbsp;Search restaurants or dishes...</div>
+        <div class="oar"><div class="oat"></div><div class="oal"><div class="oll"></div><div class="ols"></div></div></div>
+        <div class="oar"><div class="oat"></div><div class="oal"><div class="oll"></div><div class="ols"></div></div></div>
+        <div class="oar"><div class="oat"></div><div class="oal"><div class="oll"></div><div class="ols"></div></div></div>
+        <div class="oar"><div class="oat"></div><div class="oal"><div class="oll"></div><div class="ols"></div></div></div>
+        <div class="oar"><div class="oat"></div><div class="oal"><div class="oll"></div><div class="ols"></div></div></div>
+        <div class="oar"><div class="oat"></div><div class="oal"><div class="oll"></div><div class="ols"></div></div></div>
+      </div>
+      <div style="position:absolute;top:12px;right:12px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.35);border-radius:20px;padding:6px 13px;font-family:var(--fm);font-size:11px;color:#ef4444">😤 Frustrating</div>
+    </div>
+  </div>
+</div>
+
+<!-- S3 SOLUTION — Feed card -->
+<div class="slide" id="s3" data-notes="FoodScroll replaces menus with a full-screen visual feed. Each dish fills the phone screen with its own vibrant gradient. The phone shows the main feed with a taco card — swiping vertically moves between dishes.">
+  <div class="orb" style="width:400px;height:400px;background:radial-gradient(#f9731614,transparent);top:5%;left:5%"></div>
+  <div class="orb" style="width:350px;height:350px;background:radial-gradient(#10b98110,transparent);bottom:5%;right:5%"></div>
+  <div class="w3">
+    <div class="col">
+      <div class="label ai">03 / Design</div>
+      <h2 class="head ai">Your Food, <span>Your Way:</span><br>A Visual Feast</h2>
+      <p class="body ai">FoodScroll uses a TikTok-style full-screen layout. Each dish has its own vibrant color gradient making food pop on a deep black background.</p>
+      <div class="col ai" style="gap:9px">
+        <div class="pill po">🎨 Full-screen immersive cards</div>
+        <div class="pill pr">🎨 Color-coded by cuisine type</div>
+        <div class="pill pp">🌑 Deep OLED dark theme</div>
+        <div class="pill pg">✨ Floating dish animation</div>
+      </div>
+    </div>
+    <div class="pf-wrap ai">
+      <div class="pf" id="pf3"><div class="pnotch"></div></div>
+      <div class="pf-lbl">↑ Full-screen dish feed card</div>
+    </div>
+    <div class="col">
+      <div class="label ai">Key Highlights</div>
+      <h2 class="head ai" style="font-size:clamp(20px,2.2vw,30px)">Mobile-First,<br><span>Beauty-First</span></h2>
+      <p class="sm ai">Every gradient, floating animation, and glow is designed to trigger appetite before users even read the dish name.</p>
+      <div class="col ai" style="gap:11px">
+        <div class="dot-row"><div class="dot" style="background:var(--accent)"></div> 5 unique cuisine categories</div>
+        <div class="dot-row"><div class="dot" style="background:var(--accent2)"></div> Dynamic gradient per dish</div>
+        <div class="dot-row"><div class="dot" style="background:var(--accent3)"></div> Snap scroll between cards</div>
+        <div class="dot-row"><div class="dot" style="background:#a855f7"></div> Rating &amp; delivery time inline</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 FUNCTIONS — Info panel open -->
+<div class="slide" id="s4" data-notes="Tapping Info opens a panel showing full ingredients, rating, distance and delivery time — all without leaving the view. The phone here shows the Info panel open on the Wagyu Bibimbap card.">
+  <div class="orb" style="width:450px;height:450px;background:radial-gradient(#f9731611,transparent);bottom:0;left:5%"></div>
+  <div class="w3">
+    <div class="col">
+      <div class="label ai">04 / Interactions</div>
+      <h2 class="head ai">Swipe, <span>Like,</span> Order!</h2>
+      <p class="sm ai">Effortless vertical snap scrolling with intuitive action buttons — all within reach of your thumb.</p>
+      <div class="col ai" style="gap:11px">
+        <div class="card"><div class="ci">👆</div><div class="ct">Snap Scrolling</div><div class="cd">Each swipe snaps perfectly to the next dish. Zero friction food discovery.</div></div>
+        <div class="card"><div class="ci">❤️</div><div class="ct">Like &amp; Heart Animation</div><div class="cd">Animated heart icon with live counter. Save your personal favourites.</div></div>
+      </div>
+    </div>
+    <div class="pf-wrap ai">
+      <div class="pf" id="pf4"><div class="pnotch"></div></div>
+      <div class="pf-lbl">↑ Info panel — ingredients &amp; details</div>
+    </div>
+    <div class="col">
+      <div class="label ai">More Interactions</div>
+      <div class="col ai" style="gap:11px;margin-top:6px">
+        <div class="card"><div class="ci">🔗</div><div class="ct">Share Favorites</div><div class="cd">One tap to share any dish with friends via any messaging app.</div></div>
+        <div class="card"><div class="ci">ℹ️</div><div class="ct">Quick Info Drawer</div><div class="cd">Full ingredients, star rating, delivery time and distance — all inline.</div></div>
+        <div class="card"><div class="ci">📍</div><div class="ct">Live Distance &amp; Time</div><div class="cd">Real-time delivery estimate shown on every single card.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 ORDERING — Drawer open -->
+<div class="slide" id="s5" data-notes="When users find their perfect dish they tap Order Now. A smooth drawer slides up showing dish details, quantity selector, and a live total price. One tap on Confirm places the order. The phone shows the order drawer open on the Miso Caramel Soufflé, quantity set to 2.">
+  <div class="orb" style="width:400px;height:400px;background:radial-gradient(#10b98112,transparent);top:5%;right:5%"></div>
+  <div class="w3">
+    <div class="col">
+      <div class="label ai">05 / Ordering</div>
+      <h2 class="head ai">Order with<br><span>a Tap</span></h2>
+      <div class="steps ai">
+        <div class="step"><div class="sn">01</div><div class="st"><strong>Find your dish</strong><span>Swipe the feed until something makes you hungry.</span></div></div>
+        <div class="step"><div class="sn">02</div><div class="st"><strong>Tap "Order Now"</strong><span>The orange button triggers the slide-up order drawer.</span></div></div>
+        <div class="step"><div class="sn">03</div><div class="st"><strong>Select quantity</strong><span>Use + / − buttons. The total price updates instantly.</span></div></div>
+        <div class="step"><div class="sn">04</div><div class="st"><strong>Confirm &amp; enjoy</strong><span>One tap — a green checkmark confirms your order.</span></div></div>
+      </div>
+    </div>
+    <div class="pf-wrap ai">
+      <div class="pf" id="pf5"><div class="pnotch"></div></div>
+      <div class="pf-lbl">↑ Order drawer — quantity &amp; confirm</div>
+    </div>
+    <div class="col">
+      <div class="label ai">Speed &amp; Ease</div>
+      <div class="col ai" style="gap:13px;margin-top:6px">
+        <div class="stat" style="background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2)"><div class="sv" style="color:var(--accent3)">&lt;15s</div><div class="sl">Average order time</div></div>
+        <div class="stat" style="background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2)"><div class="sv" style="color:var(--accent)">3 taps</div><div class="sl">From discovery to checkout</div></div>
+        <div class="stat" style="background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.2)"><div class="sv" style="color:#a855f7">100%</div><div class="sl">Cancellable before confirmation</div></div>
+        <p class="sm">A clean, professional drawer slides up — choose quantity, see the total, then confirm with one tap.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 PURPOSE — Orders tab -->
+<div class="slide" id="s6" data-notes="FoodScroll is designed for Gen Z and Millennials. The Orders tab lets users see all their placed orders, track status, and cancel if needed. The phone shows the Orders tab with active and cancelled orders.">
+  <div class="orb" style="width:500px;height:500px;background:radial-gradient(#f9731610,transparent);top:0;right:0%"></div>
+  <div class="w3">
+    <div class="col">
+      <div class="label ai">06 / Purpose &amp; Audience</div>
+      <h2 class="head ai">More Than Just Food:<br><span>An Experience</span></h2>
+      <p class="body ai">FoodScroll transforms food discovery from a chore into an exciting, personalized journey — reducing time spent choosing and increasing satisfaction.</p>
+      <div class="col ai" style="gap:10px">
+        <div class="dot-row"><div class="dot" style="background:var(--accent)"></div> Built for Gen Z &amp; Millennials (18–40)</div>
+        <div class="dot-row"><div class="dot" style="background:#a855f7"></div> TikTok-native interaction model</div>
+        <div class="dot-row"><div class="dot" style="background:var(--accent3)"></div> Reduces decision fatigue significantly</div>
+        <div class="dot-row"><div class="dot" style="background:var(--accent2)"></div> Full order history with cancel option</div>
+      </div>
+    </div>
+    <div class="pf-wrap ai">
+      <div class="pf" id="pf6"><div class="pnotch"></div></div>
+      <div class="pf-lbl">↑ Orders tab — history, status &amp; cancel</div>
+    </div>
+    <div class="col">
+      <div class="label ai">Target Audience</div>
+      <div class="col ai" style="gap:13px;margin-top:6px">
+        <div class="ac"><div class="ach"><div class="ace">🧑‍💻</div><div><div class="act">Gen Z Explorers</div><div class="acs">Ages 18–26</div></div></div><p class="sm">Visual-first thinkers who discover everything through short-form content. Food must look as good as their feed.</p></div>
+        <div class="ac"><div class="ach"><div class="ace">👩‍🍳</div><div><div class="act">Millennial Foodies</div><div class="acs">Ages 27–40</div></div></div><p class="sm">Busy professionals who appreciate quality and speed. A fast, beautiful way to find great meals nearby.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S7 BUSINESS — Discover tab -->
+<div class="slide" id="s7" data-notes="FoodScroll is completely free for users. Revenue comes from a small performance-based commission per completed order from restaurant partners. The phone shows the Discover tab with a live map and nearby restaurants.">
+  <div class="orb" style="width:450px;height:450px;background:radial-gradient(#10b98113,transparent);bottom:5%;left:5%"></div>
+  <div class="w3">
+    <div class="col">
+      <div class="label ai">07 / Business Model</div>
+      <h2 class="head ai">Accessible &amp;<br><span>Sustainable Growth</span></h2>
+      <div class="col ai" style="gap:0">
+        <div class="biz biz-g"><div style="font-size:26px">🆓</div><div class="bv">Free for Users</div><p class="sm">No subscription. No fees. Free forever for every customer.</p></div>
+        <div class="biz biz-o"><div style="font-size:26px">📈</div><div class="bv">Commission from Restaurants</div><p class="sm">Small performance-based commission per order. Restaurants only pay when they earn.</p></div>
+      </div>
+    </div>
+    <div class="pf-wrap ai">
+      <div class="pf" id="pf7"><div class="pnotch"></div></div>
+      <div class="pf-lbl">↑ Discover tab — map &amp; nearby restaurants</div>
+    </div>
+    <div class="col">
+      <div class="label ai">Growth Projections</div>
+      <div class="col ai" style="gap:15px;margin-top:6px">
+        <div class="gbar-wrap"><div class="gbar-lbl"><span>User Adoption</span><span style="color:var(--accent)">78%</span></div><div class="gbar"><div class="gfill go" style="width:78%;animation-delay:.3s"></div></div></div>
+        <div class="gbar-wrap"><div class="gbar-lbl"><span>Restaurant Partners</span><span style="color:var(--accent3)">61%</span></div><div class="gbar"><div class="gfill gg" style="width:61%;animation-delay:.5s"></div></div></div>
+        <div class="gbar-wrap"><div class="gbar-lbl"><span>Order Conversion</span><span style="color:var(--accent)">54%</span></div><div class="gbar"><div class="gfill go" style="width:54%;animation-delay:.7s"></div></div></div>
+        <p class="sm">Win-win: users get a free beautiful experience, restaurants get customers, FoodScroll earns when everyone succeeds.</p>
+        <div style="font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.2);text-align:center;padding-top:8px;border-top:1px solid var(--border)">foodscroll — pitch deck 2025 ✦</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<div id="controls">
+  <button class="ctrl" id="bp">← Prev</button>
+  <span id="ctr">1 / 7</span>
+  <button class="ctrl" id="bn">Next →</button>
+  <button id="ntoggle">📝 Notes</button>
+</div>
+<div id="notes"></div>
+
+<script>
+// ─────────────────────────────────────────────
+// Shared font import for all phone screens
+// ─────────────────────────────────────────────
+const GF = `<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">`;
+
+// ─────────────────────────────────────────────
+// Common phone CSS shared across screens
+// ─────────────────────────────────────────────
+const PHONE_BASE = `
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#050505;font-family:'DM Sans',sans-serif;color:#f0f0f0;position:relative}
+.brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;background:linear-gradient(90deg,#fff,rgba(255,255,255,.6));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand em{font-style:normal;-webkit-text-fill-color:#f97316}
+.nav{position:absolute;bottom:0;left:0;right:0;height:70px;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-around;padding-bottom:10px;z-index:30}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:'DM Mono',monospace;font-size:9px;cursor:pointer}
+.ni.a{color:#f97316}.ni:not(.a){color:rgba(255,255,255,.3)}.ni .ico{font-size:16px}
+`;
+
+// ─────────────────────────────────────────────
+// S3: Feed — dish card (taco)
+// ─────────────────────────────────────────────
+const SCREEN_FEED = GF + `<style>${PHONE_BASE}
+.bg{position:absolute;inset:0;background:linear-gradient(160deg,#1a0800 0%,#3d1500 40%,#1a0800 100%)}
+.glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:220px;height:220px;background:radial-gradient(ellipse,rgba(234,88,12,.35) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.ov{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.9) 100%)}
+.ov2{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.3) 60%,transparent 100%)}
+.em{position:absolute;top:50px;left:50%;transform:translateX(-50%);font-size:110px;filter:drop-shadow(0 0 50px rgba(234,88,12,.65));animation:fl 3s ease-in-out infinite;z-index:2}
+@keyframes fl{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-14px) rotate(2deg)}}
+.topbar{position:absolute;top:0;left:0;right:0;padding:36px 16px 8px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.sidebar{position:absolute;right:12px;bottom:110px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:5}
+.sb{width:42px;height:42px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sb-n{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.sb-a{background:rgba(249,115,22,.18);border:1px solid rgba(249,115,22,.45)}
+.sb .si{font-size:16px}.sb .sl{font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,.5)}
+.content{position:absolute;bottom:0;left:0;right:0;padding:0 16px 82px;z-index:5}
+.tags{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tag{font-family:'DM Mono',monospace;font-size:10px;color:rgba(249,115,22,.85)}
+.resto{font-family:'DM Mono',monospace;font-size:10px;color:#f97316;margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.rdot{width:4px;height:4px;border-radius:50%;background:#f97316}
+.dish{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff;margin-bottom:10px;line-height:1.2}
+.meta{display:flex;gap:10px;margin-bottom:12px}
+.meta span{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.45)}
+.obtn{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f97316,#fb923c);color:#000;border:none;border-radius:14px;padding:13px 18px;width:100%;font-family:'DM Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.07em;cursor:pointer;box-shadow:0 6px 24px rgba(249,115,22,.4)}
+.scroll-hint{position:absolute;top:50%;right:12px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:4;opacity:.4}
+.sh-dot{width:4px;height:4px;border-radius:50%}
+.sh-d1{background:rgba(255,255,255,.8)}
+.sh-d2{background:rgba(255,255,255,.4)}
+.sh-d3{background:rgba(255,255,255,.2)}
+</style>
+<div class="bg"></div><div class="glow"></div><div class="ov"></div><div class="ov2"></div>
+<div class="em">🌮</div>
+<div class="scroll-hint"><div class="sh-dot sh-d1"></div><div class="sh-dot sh-d2"></div><div class="sh-dot sh-d3"></div></div>
+<div class="topbar"><div class="brand">food<em>scroll</em></div><div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.55)">📍 0.5 km</div></div>
+<div class="sidebar">
+  <div class="sb sb-a"><div class="si">❤️</div><div class="sl">4.1k</div></div>
+  <div class="sb sb-n"><div class="si">🔗</div><div class="sl">Share</div></div>
+  <div class="sb sb-n"><div class="si">ℹ️</div><div class="sl">Info</div></div>
+</div>
+<div class="content">
+  <div class="tags"><span class="tag">#tacos</span><span class="tag">#mexican</span><span class="tag">#crispy</span></div>
+  <div class="resto"><div class="rdot"></div> The Taco Cartel</div>
+  <div class="dish">Birria Quesatacos</div>
+  <div class="meta"><span>⭐ 4.7</span><span>⏱ 15 min</span><span>📍 0.5 km</span></div>
+  <button class="obtn"><span>ORDER NOW</span><span>€14.50</span></button>
+</div>
+<div class="nav">
+  <div class="ni a"><div class="ico">🏠</div><span>Feed</span></div>
+  <div class="ni"><div class="ico">🗺️</div><span>Discover</span></div>
+  <div class="ni"><div class="ico">🛍️</div><span>Orders</span></div>
+</div>`;
+
+// ─────────────────────────────────────────────
+// S4: Feed + Info panel open (Korean bibimbap)
+// ─────────────────────────────────────────────
+const SCREEN_INFO = GF + `<style>${PHONE_BASE}
+.bg{position:absolute;inset:0;background:linear-gradient(160deg,#001a0a 0%,#0a3d1a 40%,#001a0a 100%)}
+.glow{position:absolute;top:28%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;background:radial-gradient(ellipse,rgba(5,150,105,.3) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.ov{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.92) 100%)}
+.em{position:absolute;top:55px;left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 35px rgba(5,150,105,.55));opacity:.55;z-index:2;animation:fl2 3s ease-in-out infinite}
+@keyframes fl2{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+.topbar{position:absolute;top:0;left:0;right:0;padding:36px 16px 8px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.sidebar{position:absolute;right:12px;top:37%;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5}
+.sb{width:42px;height:42px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sb-n{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.sb-ai{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.5)}
+.sb .si{font-size:16px}.sb .sl{font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,.5)}
+.base{position:absolute;bottom:310px;left:0;right:0;padding:0 16px;z-index:5}
+.tags{display:flex;gap:6px;margin-bottom:5px}
+.tag{font-family:'DM Mono',monospace;font-size:10px;color:rgba(16,185,129,.85)}
+.dish{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:#fff}
+.info-panel{position:absolute;bottom:70px;left:0;right:0;background:rgba(8,8,8,.96);border:1px solid rgba(255,255,255,.09);border-radius:22px 22px 0 0;padding:16px 18px 12px;z-index:20;backdrop-filter:blur(20px)}
+.ip-pull{display:flex;justify-content:center;margin-bottom:12px}
+.ip-pull-bar{width:32px;height:3px;border-radius:3px;background:rgba(255,255,255,.18)}
+.ip-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:#fff;margin-bottom:2px}
+.ip-sub{font-family:'DM Mono',monospace;font-size:9px;color:#10b981;margin-bottom:8px;letter-spacing:.06em}
+.ip-desc{font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:10px}
+.ip-meta{display:flex;gap:12px;margin-bottom:12px}
+.ip-meta span{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.42)}
+.obtn{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#10b981,#059669);color:#000;border:none;border-radius:12px;padding:12px 16px;width:100%;font-family:'DM Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.07em;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,.4)}
+</style>
+<div class="bg"></div><div class="glow"></div><div class="ov"></div>
+<div class="em">🥩</div>
+<div class="topbar"><div class="brand">food<em>scroll</em></div><div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.5)">📍 1.1 km</div></div>
+<div class="sidebar">
+  <div class="sb sb-n"><div class="si">❤️</div><div class="sl">4.0k</div></div>
+  <div class="sb sb-n"><div class="si">🔗</div><div class="sl">Share</div></div>
+  <div class="sb sb-ai"><div class="si">ℹ️</div><div class="sl">Info</div></div>
+</div>
+<div class="base">
+  <div class="tags"><span class="tag">#korean</span><span class="tag">#wagyu</span><span class="tag">#viral</span></div>
+  <div class="dish">Wagyu Bibimbap</div>
+</div>
+<div class="info-panel">
+  <div class="ip-pull"><div class="ip-pull-bar"></div></div>
+  <div class="ip-title">Wagyu Bibimbap</div>
+  <div class="ip-sub">Seoul Kitchen · 1.1 km away</div>
+  <div class="ip-desc">A5 wagyu slices, seasonal namul, gochujang, crispy rice, sunny-side egg, sesame oil. Rich umami depth in every bite.</div>
+  <div class="ip-meta"><span>⭐ 4.95</span><span>⏱ 22 min</span><span>📍 1.1 km</span></div>
+  <button class="obtn"><span>ORDER NOW</span><span>€28.00</span></button>
+</div>
+<div class="nav">
+  <div class="ni a"><div class="ico">🏠</div><span>Feed</span></div>
+  <div class="ni"><div class="ico">🗺️</div><span>Discover</span></div>
+  <div class="ni"><div class="ico">🛍️</div><span>Orders</span></div>
+</div>`;
+
+// ─────────────────────────────────────────────
+// S5: Order drawer open (Miso Soufflé, qty=2)
+// ─────────────────────────────────────────────
+const SCREEN_ORDER = GF + `<style>${PHONE_BASE}
+.bg{position:absolute;inset:0;background:linear-gradient(160deg,#0d001a,#200840,#0d001a)}
+.em-bg{position:absolute;top:60px;left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 28px rgba(168,85,247,.5));opacity:.55;z-index:1;animation:fl3 3s ease-in-out infinite}
+@keyframes fl3{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+.dimmer{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:2}
+.drawer{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,#141414 0%,#0a0a0a 100%);border:1px solid rgba(255,255,255,.08);border-bottom:none;border-radius:24px 24px 0 0;z-index:10;padding-bottom:20px}
+.handle{display:flex;justify-content:center;padding:10px 0 2px}
+.hd{width:32px;height:3px;border-radius:3px;background:rgba(255,255,255,.18)}
+.dhead{display:flex;align-items:flex-start;justify-content:space-between;padding:6px 18px 12px}
+.dh-sub{font-family:'DM Mono',monospace;font-size:9px;color:#a855f7;letter-spacing:.07em;margin-bottom:2px}
+.dh-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:#fff}
+.close{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(255,255,255,.45)}
+.preview{margin:0 18px 10px;height:72px;border-radius:14px;background:linear-gradient(135deg,#0d001a,#200840);border:1px solid rgba(168,85,247,.2);display:flex;align-items:center;justify-content:center;font-size:42px}
+.desc{margin:0 18px 9px;font-size:11px;color:rgba(255,255,255,.42);line-height:1.55}
+.meta-row{display:flex;gap:10px;padding:0 18px;margin-bottom:10px}
+.meta-row span{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.38)}
+.divider{height:1px;background:rgba(255,255,255,.05);margin:0 18px 10px}
+.qty-row{display:flex;align-items:center;justify-content:space-between;padding:0 18px;margin-bottom:12px}
+.qc{display:flex;align-items:center;gap:12px}
+.qb{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid;cursor:pointer}
+.qb-m{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.qb-p{background:rgba(168,85,247,.15);border-color:rgba(168,85,247,.4);color:#a855f7}
+.qn{font-family:'DM Mono',monospace;font-size:20px;font-weight:700;color:#fff;min-width:20px;text-align:center}
+.pb{text-align:right}
+.pb-l{font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,.3);margin-bottom:1px}
+.pb-v{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:#a855f7}
+.cbtn{margin:0 18px;padding:13px;border-radius:16px;background:linear-gradient(135deg,#a855f7,#9333ea);color:#fff;border:none;width:calc(100% - 36px);font-family:'DM Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 22px rgba(168,85,247,.38)}
+</style>
+<div class="bg"></div>
+<div class="em-bg">🍮</div>
+<div class="dimmer"></div>
+<div class="drawer">
+  <div class="handle"><div class="hd"></div></div>
+  <div class="dhead">
+    <div><div class="dh-sub">Cloud Nine Desserts</div><div class="dh-title">Miso Caramel Soufflé</div></div>
+    <div class="close">✕</div>
+  </div>
+  <div class="preview">🍮</div>
+  <div class="desc">White miso caramel, Madagascan vanilla, 72% dark chocolate ganache, gold leaf. Pure indulgence.</div>
+  <div class="meta-row"><span>⭐ 4.85</span><span>⏱ 20 min</span><span>📍 0.9 km</span></div>
+  <div class="divider"></div>
+  <div class="qty-row">
+    <div class="qc">
+      <div class="qb qb-m">−</div>
+      <div class="qn">2</div>
+      <div class="qb qb-p">+</div>
+    </div>
+    <div class="pb">
+      <div class="pb-l">total</div>
+      <div class="pb-v">€22.00</div>
+    </div>
+  </div>
+  <button class="cbtn">✓ &nbsp;Confirm · 2× €11.00</button>
+</div>`;
+
+// ─────────────────────────────────────────────
+// S6: Orders tab — history
+// ─────────────────────────────────────────────
+const SCREEN_ORDERS = GF + `<style>${PHONE_BASE}
+html,body{display:flex;flex-direction:column}
+.topbar{padding:42px 18px 14px;flex-shrink:0;background:rgba(5,5,5,.85)}
+.sh-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff}
+.sh-sub{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.3);margin-top:2px}
+.list{flex:1;overflow-y:auto;padding:6px 14px 0;display:flex;flex-direction:column;gap:9px;padding-bottom:80px}
+.oc{padding:13px;border-radius:16px;display:flex;flex-direction:column;gap:8px}
+.oc-a{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.oc-c{background:rgba(255,255,255,.015);border:1px solid rgba(255,255,255,.04)}
+.oc-top{display:flex;align-items:center;gap:10px}
+.oc-th{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:rgba(255,255,255,.04)}
+.oc-d{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#fff}
+.oc-r{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);margin-top:2px}
+.oc-bot{display:flex;align-items:center;justify-content:space-between}
+.badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;padding:4px 10px;border-radius:20px}
+.b-on{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);color:#f97316}
+.b-del{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#10b981}
+.b-can{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.25)}
+.price{font-family:'DM Mono',monospace;font-size:13px;color:#fff;font-weight:500}
+.price-c{color:rgba(255,255,255,.3)}
+.cancel-btn{font-family:'DM Mono',monospace;font-size:9px;color:rgba(239,68,68,.7);background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:4px 10px;cursor:pointer;letter-spacing:.04em}
+.divider{height:1px;background:rgba(255,255,255,.04)}
+.section-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:4px 0 2px}
+</style>
+<div class="topbar">
+  <div class="brand" style="margin-bottom:12px">food<em>scroll</em></div>
+  <div class="sh-title">My Orders</div>
+  <div class="sh-sub">3 orders this week</div>
+</div>
+<div class="list">
+  <div class="section-lbl">Active</div>
+  <div class="oc oc-a">
+    <div class="oc-top">
+      <div class="oc-th">🌮</div>
+      <div style="flex:1;min-width:0">
+        <div class="oc-d">Birria Quesatacos</div>
+        <div class="oc-r">The Taco Cartel · ×2</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="oc-bot">
+      <span class="badge b-on">🚴 On the way</span>
+      <span class="price">€29.00</span>
+    </div>
+    <button class="cancel-btn" style="align-self:flex-start">Cancel order</button>
+  </div>
+  <div class="oc oc-a">
+    <div class="oc-top">
+      <div class="oc-th">🍮</div>
+      <div style="flex:1;min-width:0">
+        <div class="oc-d">Miso Caramel Soufflé</div>
+        <div class="oc-r">Cloud Nine Desserts · ×1</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="oc-bot">
+      <span class="badge b-del">✓ Delivered</span>
+      <span class="price">€11.00</span>
+    </div>
+  </div>
+  <div class="section-lbl" style="margin-top:4px">Past orders</div>
+  <div class="oc oc-c">
+    <div class="oc-top">
+      <div class="oc-th" style="opacity:.35">🥩</div>
+      <div style="flex:1;min-width:0;opacity:.4">
+        <div class="oc-d">Wagyu Bibimbap</div>
+        <div class="oc-r">Seoul Kitchen · ×1</div>
+      </div>
+    </div>
+    <div class="oc-bot">
+      <span class="badge b-can">Cancelled</span>
+      <span class="price price-c">€28.00</span>
+    </div>
+  </div>
+</div>
+<div class="nav">
+  <div class="ni"><div class="ico">🏠</div><span>Feed</span></div>
+  <div class="ni"><div class="ico">🗺️</div><span>Discover</span></div>
+  <div class="ni a"><div class="ico">🛍️</div><span>Orders</span></div>
+</div>`;
+
+// ─────────────────────────────────────────────
+// S7: Discover tab — map + nearby restaurants
+// ─────────────────────────────────────────────
+const SCREEN_DISCOVER = GF + `<style>${PHONE_BASE}
+html,body{display:flex;flex-direction:column}
+.topbar{padding:42px 18px 14px;flex-shrink:0}
+.sh-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff}
+.sh-sub{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.3);margin-top:2px}
+.map{flex-shrink:0;height:200px;background:linear-gradient(135deg,#0a1a0a,#0f2a0f,#0a1a0a);position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06)}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:28px 28px}
+.map-road{position:absolute;background:rgba(255,255,255,.06);border-radius:2px}
+.map-road.h{height:3px;left:0;right:0}
+.map-road.v{width:3px;top:0;bottom:0}
+.pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;z-index:5}
+.pin-dot{width:28px;height:28px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:13px;backdrop-filter:blur(6px)}
+.pin-me{background:rgba(249,115,22,.3);border-color:#f97316;box-shadow:0 0 0 6px rgba(249,115,22,.12)}
+.pin-r{background:rgba(16,185,129,.18);border-color:#10b981}
+.pin-lbl{font-family:'DM Mono',monospace;font-size:7px;background:rgba(0,0,0,.8);padding:2px 5px;border-radius:4px;color:#fff;white-space:nowrap}
+.map-you{position:absolute;bottom:14px;left:14px;font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,.4);background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px;backdrop-filter:blur(6px)}
+.list{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;padding-bottom:80px}
+.section-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:2px 0}
+.rc{display:flex;align-items:center;gap:11px;padding:11px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:background .15s}
+.rc:hover{background:rgba(255,255,255,.05)}
+.rc-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15)}
+.rc-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#fff}
+.rc-meta{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);margin-top:2px}
+.rc-badge{margin-left:auto;font-family:'DM Mono',monospace;font-size:9px;padding:4px 9px;border-radius:20px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#10b981;flex-shrink:0}
+</style>
+<div class="topbar">
+  <div class="brand" style="margin-bottom:12px">food<em>scroll</em></div>
+  <div class="sh-title">Discover</div>
+  <div class="sh-sub">6 restaurants nearby</div>
+</div>
+<div class="map">
+  <div class="map-grid"></div>
+  <div class="map-road h" style="top:38%"></div>
+  <div class="map-road h" style="top:65%"></div>
+  <div class="map-road v" style="left:35%"></div>
+  <div class="map-road v" style="left:68%"></div>
+  <!-- You -->
+  <div class="pin" style="top:42%;left:38%">
+    <div class="pin-dot pin-me">📍</div>
+    <div class="pin-lbl">You</div>
+  </div>
+  <!-- Restaurants -->
+  <div class="pin" style="top:20%;left:60%">
+    <div class="pin-dot pin-r">🌮</div>
+    <div class="pin-lbl">0.5km</div>
+  </div>
+  <div class="pin" style="top:55%;left:20%">
+    <div class="pin-dot pin-r">🍣</div>
+    <div class="pin-lbl">0.8km</div>
+  </div>
+  <div class="pin" style="top:25%;left:18%">
+    <div class="pin-dot pin-r">🥩</div>
+    <div class="pin-lbl">1.1km</div>
+  </div>
+  <div class="pin" style="top:70%;left:65%">
+    <div class="pin-dot pin-r">🍕</div>
+    <div class="pin-lbl">1.4km</div>
+  </div>
+  <div class="map-you">📍 Current location</div>
+</div>
+<div class="list">
+  <div class="section-lbl">Closest to you</div>
+  <div class="rc">
+    <div class="rc-ico">🌮</div>
+    <div style="flex:1;min-width:0">
+      <div class="rc-name">The Taco Cartel</div>
+      <div class="rc-meta">⭐ 4.7 · 15 min · 0.5 km</div>
+    </div>
+    <div class="rc-badge">Open</div>
+  </div>
+  <div class="rc">
+    <div class="rc-ico">🍣</div>
+    <div style="flex:1;min-width:0">
+      <div class="rc-name">Omakase House</div>
+      <div class="rc-meta">⭐ 4.9 · 20 min · 0.8 km</div>
+    </div>
+    <div class="rc-badge">Open</div>
+  </div>
+  <div class="rc">
+    <div class="rc-ico">🥩</div>
+    <div style="flex:1;min-width:0">
+      <div class="rc-name">Seoul Kitchen</div>
+      <div class="rc-meta">⭐ 4.95 · 22 min · 1.1 km</div>
+    </div>
+    <div class="rc-badge">Open</div>
+  </div>
+  <div class="rc">
+    <div class="rc-ico">🍕</div>
+    <div style="flex:1;min-width:0">
+      <div class="rc-name">Napoli Vera</div>
+      <div class="rc-meta">⭐ 4.6 · 25 min · 1.4 km</div>
+    </div>
+    <div class="rc-badge">Open</div>
+  </div>
+</div>
+<div class="nav">
+  <div class="ni"><div class="ico">🏠</div><span>Feed</span></div>
+  <div class="ni a"><div class="ico">🗺️</div><span>Discover</span></div>
+  <div class="ni"><div class="ico">🛍️</div><span>Orders</span></div>
+</div>`;
+
+// ─────────────────────────────────────────────
+// Map slide index → phone config
+// ─────────────────────────────────────────────
+const PHONE_CONFIGS = {
+  3: { id:'pf3', html: SCREEN_FEED,     scale: 0.7692 },  // 300/390
+  4: { id:'pf4', html: SCREEN_INFO,     scale: 0.7692 },
+  5: { id:'pf5', html: SCREEN_ORDER,    scale: 0.7692 },
+  6: { id:'pf6', html: SCREEN_ORDERS,   scale: 0.7692 },
+  7: { id:'pf7', html: SCREEN_DISCOVER, scale: 0.7692 },
+};
+
+function buildPhone(slideNum) {
+  const cfg = PHONE_CONFIGS[slideNum];
+  if (!cfg) return;
+  const frame = document.getElementById(cfg.id);
+  if (!frame) return;
+
+  // Phone container width is 300px, designed content at 390px wide
+  // Height: 300 * (844/390) ≈ 649px for the frame
+  const W = 390, H = 844;
+  const displayW = 300;
+  const displayH = Math.round(displayW * H / W);
+  const scale = displayW / W;
+
+  frame.style.height = displayH + 'px';
+  frame.style.overflow = 'hidden';
+
+  // Build iframe
+  const existing = frame.querySelector('iframe');
+  if (existing) return; // already built
+
+  const notch = frame.querySelector('.pnotch');
+
+  const iframe = document.createElement('iframe');
+  iframe.style.cssText = `width:${W}px;height:${H}px;border:none;display:block;transform:scale(${scale});transform-origin:top left;pointer-events:none`;
+  iframe.setAttribute('sandbox', 'allow-same-origin');
+
+  // Insert before notch
+  frame.insertBefore(iframe, notch);
+
+  const doc = iframe.contentDocument || iframe.contentWindow.document;
+  doc.open();
+  doc.write(cfg.html);
+  doc.close();
+}
+
+// ─────────────────────────────────────────────
+// Deck navigation
+// ─────────────────────────────────────────────
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let current = 0;
+
+const bar = document.getElementById('progress-bar');
+const ctr = document.getElementById('ctr');
+const notes = document.getElementById('notes');
+const ntoggle = document.getElementById('ntoggle');
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  current = (n + total) % total;
+  slides[current].classList.add('active');
+  bar.style.width = ((current + 1) / total * 100) + '%';
+  ctr.textContent = (current + 1) + ' / ' + total;
+  notes.textContent = slides[current].dataset.notes || '';
+  // Build phone screen on demand
+  buildPhone(current + 1);
+}
+
+document.getElementById('bn').onclick = () => goTo(current + 1);
+document.getElementById('bp').onclick = () => goTo(current - 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+});
+ntoggle.onclick = () => notes.classList.toggle('open');
+
+// Init progress bar and build first slide's phone (s1 has no phone so skip)
+bar.style.width = (1 / total * 100) + '%';
+</script>
+</body>
+</html>
